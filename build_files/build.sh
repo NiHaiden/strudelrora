@@ -141,11 +141,11 @@ dnf5 install -y webkit2gtk4.1 webkit2gtk4.1-devel
 # Installs to /usr/lib/claude-desktop, so no /opt workaround is needed.
 if [[ "$arch" == "x86_64" ]]; then
     dnf5 install -y rpm-build binutils file xz curl gnupg2
-    # shortcut: pinned to dewzor/claude-desktop-fedora PR #14 (InRelease 404 -> Release.gpg fallback, issue #13);
-    # switch back to dewzor/claude-desktop-fedora main once #14 is merged.
+    # shortcut: pinned to dewzor/claude-desktop-fedora PR #18 (InRelease BADSIG -> apt-style split + Release.gpg
+    # fallback on any failure, issue #16); switch back to dewzor/claude-desktop-fedora main once #18 is merged.
     git init -q /tmp/claude-desktop-fedora
     (cd /tmp/claude-desktop-fedora \
-        && git fetch -q --depth 1 https://github.com/vivekiist/claude-desktop-fedora.git 2b1391ee4234f51e4e5932cfa74de566206cab6b \
+        && git fetch -q --depth 1 https://github.com/lerndmina/claude-desktop-fedora.git 8d6f1e300356026e8750e24b97123599bfcec483 \
         && git checkout -q FETCH_HEAD \
         && ./build-official.sh)
     dnf5 install -y /tmp/claude-desktop-fedora/build/official/claude-desktop-*.rpm
